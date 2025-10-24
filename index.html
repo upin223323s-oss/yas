@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Bank Demo - Mobile UI (Responsive)</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;background:#eef4fb;color:#0b1220}
+  .wrap{max-width:420px;margin:18px auto;padding:8px}
+  .app{background:#fff;border-radius:14px;box-shadow:0 12px 30px rgba(2,6,23,0.06);overflow:hidden;display:flex;flex-direction:column;min-height:680px}
+
+  .header{
+    background:linear-gradient(90deg,#4f46e5,#06b6d4);
+    color:#fff;padding:14px 14px;display:flex;align-items:center;gap:12px;
+  }
+  .brand{display:flex;flex-direction:column;}
+  .brand .title{font-size:15px;font-weight:700;letter-spacing:0.2px}
+  .brand .sub{font-size:12px;opacity:0.95}
+
+  .content{padding:14px;background:#f7f9fc;flex:1;overflow:auto}
+  .card{
+    background:linear-gradient(90deg,#0891b2,#06b6d4);
+    color:#fff;border-radius:12px;padding:14px;margin-bottom:12px;box-shadow:0 6px 18px rgba(3,102,102,0.10)
+  }
+  .card .top{display:flex;justify-content:space-between;align-items:center;font-size:13px;opacity:0.95}
+  .amount{font-weight:800;font-size:26px;margin-top:8px;transition:all .6s cubic-bezier(.2,.9,.2,1)}
+  .muted{color:rgba(15,23,42,0.65);font-size:13px}
+
+  .quick{display:flex;gap:10px;margin-bottom:12px}
+  .qa{flex:1;background:#fff;border-radius:10px;padding:10px;display:flex;flex-direction:column;align-items:center;gap:8px;box-shadow:0 6px 12px rgba(2,6,23,0.04);cursor:pointer}
+  .qa .icon{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:700;background:linear-gradient(180deg,#eef2ff,#e6f6ff)}
+  .qa small{font-size:12px;color:#334155}
+
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px}
+  .grid .item{background:#fff;border-radius:10px;padding:12px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12px;color:#0f172a;box-shadow:0 6px 12px rgba(2,6,23,0.04);min-height:58px;text-align:center}
+
+  .history{background:#fff;border-radius:10px;padding:10px;box-shadow:0 6px 12px rgba(2,6,23,0.03);margin-bottom:12px}
+  .tx{display:flex;justify-content:space-between;align-items:center;padding:8px 6px;border-bottom:1px solid rgba(15,23,42,0.03)}
+  .tx:last-child{border-bottom:0}
+  .tx .t-left{display:flex;gap:10px;align-items:center}
+  .dot{width:40px;height:40px;border-radius:8px;background:#f1f5f9;display:flex;align-items:center;justify-content:center;font-weight:700}
+  .tx .title{font-size:13px}
+  .tx .time{font-size:12px;color:#64748b}
+
+  .bottom-wrap{position:relative}
+  .bottom-nav{position:sticky;bottom:0;background:linear-gradient(180deg,rgba(255,255,255,0.8),#fff);display:flex;align-items:center;justify-content:space-around;padding:10px 6px;border-top:1px solid rgba(15,23,42,0.04)}
+  .nav-item{font-size:12px;color:#334155;text-align:center;flex:1}
+  .fab{position:absolute;left:50%;transform:translateX(-50%);top:-26px;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;background:linear-gradient(180deg,#00a3ff,#0066cc);color:#fff;border:4px solid #fff;box-shadow:0 10px 24px rgba(3,102,214,0.18)}
+
+  @media(max-width:360px){
+    .amount{font-size:22px}
+    .qa .icon{width:34px;height:34px}
+    .grid{gap:8px}
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="app" role="application" aria-label="Bank Demo">
+      <header class="header" role="banner">
+        <div class="brand">
+          <div class="title">Bri Prioritas Bank</div>
+          <div class="sub">Selamat Pagi, Aulia</div>
+        </div>
+      </header>
+
+      <main class="content" role="main">
+        <section class="card" aria-live="polite">
+          <div class="top">
+            <div>Saldo Rekening Utama</div>
+            <div id="eye" style="cursor:pointer">👁️</div>
+          </div>
+          <div id="amount" class="amount">Rp0,00</div>
+        </section>
+
+        <section class="quick">
+          <div class="qa"><div class="icon">Rp</div><small>Transfer</small></div>
+          <div class="qa"><div class="icon">B</div><small>BRIVA</small></div>
+          <div class="qa"><div class="icon">💧</div><small>PDAM</small></div>
+          <div class="qa"><div class="icon">📱</div><small>Pulsa</small></div>
+        </section>
+
+        <section class="grid">
+          <div class="item">Top Up</div>
+          <div class="item">BRIZZI</div>
+          <div class="item">Tagihan</div>
+          <div class="item">Setor & Tarik</div>
+          <div class="item">Riwayat</div>
+          <div class="item">Promo</div>
+          <div class="item">QRIS</div>
+          <div class="item">Akun</div>
+        </section>
+
+        <div class="history" id="history"></div>
+
+        <div style="height:86px"></div>
+      </main>
+
+      <div class="bottom-wrap">
+        <div class="fab">QR</div>
+        <nav class="bottom-nav">
+          <div class="nav-item">Home</div>
+          <div class="nav-item">Mutasi</div>
+          <div style="width:64px"></div>
+          <div class="nav-item">Aktivitas</div>
+          <div class="nav-item">Akun</div>
+        </nav>
+      </div>
+    </div>
+  </div>
+
+<script>
+const STORAGE_KEY_BAL='demo_balance_v2',STORAGE_KEY_TX='demo_tx_v2';
+function toRupiah(n){const num=Number(n)||0;const parts=num.toFixed(2).split('.');parts[0]=parts[0].replace(/\B(?=(\d{3})+(?!\d))/g,".");return'Rp'+parts.join(',');}
+function getBalance(){return Number(localStorage.getItem(STORAGE_KEY_BAL))||5765447000.00;}
+function setBalance(v){localStorage.setItem(STORAGE_KEY_BAL,String(Number(v)));}
+function getTx(){const r=localStorage.getItem(STORAGE_KEY_TX);return r?JSON.parse(r):[];}
+function pushTx(tx){const arr=getTx();arr.unshift(tx);if(arr.length>20)arr.pop();localStorage.setItem(STORAGE_KEY_TX,JSON.stringify(arr));}
+const amountEl=document.getElementById('amount'),historyEl=document.getElementById('history');
+function renderBalance(newBal){const start=Number(amountEl.dataset.raw||getBalance()),end=Number(newBal);amountEl.dataset.raw=String(end);const dur=600,rate=30,steps=Math.round(dur/(1000/rate));let s=0,diff=end-start;clearInterval(amountEl._ani);amountEl._ani=setInterval(()=>{s++;const p=s/steps;const val=start+diff*(1-Math.pow(1-p,3));amountEl.textContent=toRupiah(val);if(s>=steps){clearInterval(amountEl._ani);amountEl.textContent=toRupiah(end);}},1000/rate);}
+function renderHistory(){const txs=getTx();if(txs.length===0){historyEl.innerHTML='<div class="muted" style="padding:8px;text-align:center">Belum ada aktivitas</div>';return;}historyEl.innerHTML='';txs.forEach(t=>{const n=document.createElement('div');n.className='tx';n.innerHTML=`<div class="t-left"><div class="dot">${t.type==='in'?'+':'-'}</div><div><div class="title">${t.label}</div><div class="time">${t.time}</div></div></div><div class="t-right" style="text-align:right"><div style="font-weight:700">${toRupiah(t.amount)}</div><div style="font-size:12px;color:#64748b">${t.status}</div></div>`;historyEl.appendChild(n);});}
+document.getElementById('eye').addEventListener('click',()=>{const h=amountEl.dataset.hidden==='1';if(h){amountEl.dataset.hidden='0';renderBalance(getBalance());eye.textContent='👁️';}else{amountEl.dataset.hidden='1';amountEl.textContent='Rp••••••••';eye.textContent='🙈';}});
+function autoSimulate(){const c=getBalance();const s=Math.random()>0.6?-1:1;const mag=Math.random()*0.06;const d=Math.round(c*mag*s);const n=Math.max(0,c+d);setBalance(n);const tx={type:d>=0?'in':'out',amount:Math.abs(d)||Math.round(500+Math.random()*50000),label:d>=0?'Penerimaan':'Pembayaran',status:'Sukses',time:new Date().toLocaleString()};pushTx(tx);if(amountEl.dataset.hidden==='1'){amountEl.dataset.raw=String(n);}else{renderBalance(n);}renderHistory();}
+function init(){if(!localStorage.getItem(STORAGE_KEY_BAL))setBalance(5765447000.00);if(!localStorage.getItem(STORAGE_KEY_TX)){const s=[{type:'in',amount:500000,label:'Gaji Bulanan',status:'Sukses',time:new Date(Date.now()-86400000).toLocaleString()},{type:'out',amount:120000,label:'Belanja',status:'Sukses',time:new Date(Date.now()-36000000).toLocaleString()},{type:'out',amount:45000,label:'Pulsa',status:'Sukses',time:new Date(Date.now()-7200000).toLocaleString()}];localStorage.setItem(STORAGE_KEY_TX,JSON.stringify(s));}
+const b=getBalance();amountEl.dataset.raw=String(b);amountEl.dataset.hidden='0';eye.textContent='👁️';renderBalance(b);renderHistory();setInterval(autoSimulate,8000);}
+init();
+</script>
+</body>
+</html>
